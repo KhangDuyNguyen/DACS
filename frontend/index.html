@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoseFit — AI Coach cho người tập gym</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <i class="fas fa-dumbbell brand-icon"></i> PoseFit
+      </a>
+      <div class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#preview">Demo</a>
+        <a href="workout.html">Bài tập</a>
+        <a href="shop.html">Shop</a>
+      </div>
+      <div class="flex gap-1" id="auth-buttons">
+        <button class="btn btn-ghost" id="btn-login">Đăng nhập</button>
+        <button class="btn btn-primary" id="btn-register">Đăng ký</button>
+      </div>
+
+      <!-- Hamburger toggle (mobile only) -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       Mobile drawer — slide từ phải vào, có backdrop tối
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <header class="mdrawer-head">
+      <a class="brand" href="index.html">
+        <i class="fas fa-dumbbell brand-icon"></i> PoseFit
+      </a>
+      <button class="mdrawer-close" id="drawer-close" aria-label="Đóng menu">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </header>
+
+    <nav class="mdrawer-nav">
+      <a href="#features"><i class="fas fa-bolt"></i> Tính năng</a>
+      <a href="#preview"><i class="fas fa-desktop"></i> Demo</a>
+      <a href="workout.html"><i class="fas fa-dumbbell"></i> GYM</a>
+      <a href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng <span class="cart-badge" id="cart-badge">0</span></a>
+    </nav>
+
+    <div class="mdrawer-divider"></div>
+
+    <!-- Auth area — render bởi home.js theo trạng thái login -->
+    <div class="mdrawer-auth" id="mdrawer-auth"></div>
+
+    <div class="mdrawer-foot">
+      <p class="text-muted text-sm">Theo dõi chúng tôi</p>
+      <div class="social-row mt-1">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text fade-in">
+        <span class="badge badge-accent mb-2"><i class="fas fa-bolt"></i> AI Powered Fitness</span>
+        <h1>Huấn luyện <span class="gradient-text">thông minh</span><br />ngay tại nhà</h1>
+        <p class="hero-sub">
+          AI nhận diện chuẩn xác từng động tác Squat, Push-up, Plank — đếm rep tự động và
+          cho điểm form theo thời gian thực. Theo dõi tiến độ, mua thực phẩm bổ sung trong cùng một nền tảng.
+        </p>
+        <div class="hero-cta flex gap-2 mt-3">
+          <button class="btn btn-primary btn-lg" id="hero-start">
+            <i class="fas fa-play"></i> Bắt đầu miễn phí
+          </button>
+          <a href="#features" class="btn btn-secondary btn-lg">Xem tính năng</a>
+        </div>
+
+        <div class="hero-stats mt-4">
+          <div><strong class="gradient-text">10K+</strong><span>Người dùng</span></div>
+          <div><strong class="gradient-text">50+</strong><span>Bài tập</span></div>
+          <div><strong class="gradient-text">95%</strong><span>Độ chính xác</span></div>
+        </div>
+      </div>
+
+      <div class="hero-mock fade-in" id="hero-illustration"></div>
+    </div>
+  </header>
+
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="text-center">Tại sao chọn PoseFit?</h2>
+      <p class="text-muted text-center mb-4">Tất cả những gì bạn cần để tập luyện hiệu quả</p>
+      <div class="features-grid">
+        <article class="card fade-in">
+          <div class="feat-icon"><i class="fas fa-eye"></i></div>
+          <h3>AI Coach 24/7</h3>
+          <p class="text-muted">MediaPipe Pose phân tích 33 điểm cơ thể, đếm rep và sửa form ngay khi bạn tập sai.</p>
+        </article>
+        <article class="card fade-in">
+          <div class="feat-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Theo dõi tiến độ</h3>
+          <p class="text-muted">Biểu đồ calories, streak, form score giúp bạn nhìn thấy thành quả mỗi ngày.</p>
+        </article>
+        <article class="card fade-in">
+          <div class="feat-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h3>Shop dinh dưỡng</h3>
+          <p class="text-muted">Whey, BCAA, thiết bị tập tại nhà — tất cả tích hợp ngay trong app.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- Dashboard preview — cho user xem trước giao diện trước khi đăng ký     -->
+  <!-- ===================================================================== -->
+  <section class="section section-alt" id="preview">
+    <div class="container">
+      <div class="preview-header text-center">
+        <span class="badge badge-accent mb-2"><i class="fas fa-desktop"></i> Live Preview</span>
+        <h2>Xem trước Dashboard của bạn</h2>
+        <p class="text-muted mb-4">Theo dõi mọi chỉ số tập luyện trên một màn hình duy nhất — tất cả dữ liệu hiển thị bên dưới là demo.</p>
+      </div>
+
+      <div class="dashboard-preview fade-in">
+        <!-- Browser chrome -->
+        <div class="dp-chrome">
+          <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+          <span class="dp-url">posefit.app/dashboard</span>
+        </div>
+
+        <div class="dp-body">
+          <!-- Mini sidebar -->
+          <aside class="dp-sidebar">
+            <div class="dp-brand"><i class="fas fa-dumbbell"></i> PoseFit</div>
+            <ul>
+              <li class="active"><i class="fas fa-chart-line"></i> Dashboard</li>
+              <li><i class="fas fa-running"></i> Bài tập</li>
+              <li><i class="fas fa-shopping-cart"></i> Shop</li>
+              <li><i class="fas fa-user"></i> Cá nhân</li>
+            </ul>
+          </aside>
+
+          <!-- Main content -->
+          <div class="dp-main">
+            <h3 class="dp-greeting">Chào mừng trở lại, <span class="text-accent">Chiến binh</span> 👋</h3>
+
+            <!-- Stat cards -->
+            <div class="dp-stats">
+              <div class="dp-stat">
+                <span class="dp-stat-icon" style="background:rgba(0,212,106,0.15);color:#00D46A;"><i class="fas fa-fire"></i></span>
+                <div><span class="dp-stat-label">Tổng buổi tập</span><strong>47</strong></div>
+              </div>
+              <div class="dp-stat">
+                <span class="dp-stat-icon" style="background:rgba(30,144,255,0.15);color:#1E90FF;"><i class="fas fa-stopwatch"></i></span>
+                <div><span class="dp-stat-label">Tổng phút</span><strong>892</strong></div>
+              </div>
+              <div class="dp-stat">
+                <span class="dp-stat-icon" style="background:rgba(255,193,7,0.15);color:#FFC107;"><i class="fas fa-bolt"></i></span>
+                <div><span class="dp-stat-label">Streak</span><strong>12 ngày</strong></div>
+              </div>
+              <div class="dp-stat">
+                <span class="dp-stat-icon" style="background:rgba(220,53,69,0.15);color:#DC3545;"><i class="fas fa-medal"></i></span>
+                <div><span class="dp-stat-label">Form score TB</span><strong>87%</strong></div>
+              </div>
+            </div>
+
+            <!-- Chart + history -->
+            <div class="dp-row">
+              <div class="dp-card">
+                <h4>Calories 7 ngày qua</h4>
+                <svg class="dp-chart" viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="dpGrad" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#00D46A" stop-opacity="0.5" />
+                      <stop offset="100%" stop-color="#00D46A" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <polyline class="dp-grid" points="0,30 320,30" />
+                  <polyline class="dp-grid" points="0,70 320,70" />
+                  <polyline class="dp-grid" points="0,110 320,110" />
+                  <path d="M0,90 L45,70 L90,80 L135,40 L180,55 L225,30 L270,45 L320,20 L320,140 L0,140 Z" fill="url(#dpGrad)"/>
+                  <polyline class="dp-line"
+                    points="0,90 45,70 90,80 135,40 180,55 225,30 270,45 320,20" />
+                  <circle class="dp-dot" cx="0"   cy="90" r="3" />
+                  <circle class="dp-dot" cx="45"  cy="70" r="3" />
+                  <circle class="dp-dot" cx="90"  cy="80" r="3" />
+                  <circle class="dp-dot" cx="135" cy="40" r="3" />
+                  <circle class="dp-dot" cx="180" cy="55" r="3" />
+                  <circle class="dp-dot" cx="225" cy="30" r="3" />
+                  <circle class="dp-dot" cx="270" cy="45" r="3" />
+                  <circle class="dp-dot" cx="320" cy="20" r="3" />
+                </svg>
+                <div class="dp-chart-labels">
+                  <span>T2</span><span>T3</span><span>T4</span><span>T5</span>
+                  <span>T6</span><span>T7</span><span>CN</span>
+                </div>
+              </div>
+
+              <div class="dp-card">
+                <h4>Lịch sử gần đây</h4>
+                <ul class="dp-history">
+                  <li>
+                    <span class="dp-his-icon" style="color:#00D46A;"><i class="fas fa-arrow-down"></i></span>
+                    <div class="dp-his-info"><strong>Squat cơ bản</strong><span>Hôm nay · 23 reps</span></div>
+                    <span class="dp-his-score text-accent">92%</span>
+                  </li>
+                  <li>
+                    <span class="dp-his-icon" style="color:#1E90FF;"><i class="fas fa-hand-rock"></i></span>
+                    <div class="dp-his-info"><strong>Push-up tiêu chuẩn</strong><span>Hôm qua · 18 reps</span></div>
+                    <span class="dp-his-score text-accent">85%</span>
+                  </li>
+                  <li>
+                    <span class="dp-his-icon" style="color:#FFC107;"><i class="fas fa-stopwatch"></i></span>
+                    <div class="dp-his-info"><strong>Plank</strong><span>2 ngày trước · 90 giây</span></div>
+                    <span class="dp-his-score text-accent">90%</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay CTA -->
+        <div class="dp-overlay">
+          <button class="btn btn-primary btn-lg" id="preview-cta">
+            <i class="fas fa-rocket"></i> Tạo dashboard của riêng bạn
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SHOP — featured products, mua được ngay không cần đăng nhập          -->
+  <!-- ===================================================================== -->
+  <section class="section" id="shop-preview">
+    <div class="container">
+      <div class="shop-header">
+        <div>
+          <span class="badge badge-accent mb-2"><i class="fas fa-bag-shopping"></i> Cửa hàng</span>
+          <h2>Sản phẩm nổi bật</h2>
+          <p class="text-muted">Whey, BCAA, thiết bị tập tại nhà — <strong>mua trực tiếp, không cần tài khoản</strong></p>
+        </div>
+        <a href="shop.html" class="btn btn-secondary btn-lg">
+          Xem tất cả <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="shop-preview-grid" id="shop-preview-grid">
+        <div class="skeleton skeleton-card" style="height:340px"></div>
+        <div class="skeleton skeleton-card" style="height:340px"></div>
+        <div class="skeleton skeleton-card" style="height:340px"></div>
+        <div class="skeleton skeleton-card" style="height:340px"></div>
+      </div>
+
+      <div class="shop-cta-row mt-3">
+        <div class="shop-cta-info">
+          <i class="fas fa-truck-fast"></i>
+          <div>
+            <strong>Giao 1-3 ngày</strong>
+            <span>Toàn quốc</span>
+          </div>
+        </div>
+        <div class="shop-cta-info">
+          <i class="fas fa-shield-halved"></i>
+          <div>
+            <strong>Hàng chính hãng</strong>
+            <span>Bảo đảm 100%</span>
+          </div>
+        </div>
+        <div class="shop-cta-info">
+          <i class="fas fa-credit-card"></i>
+          <div>
+            <strong>Thanh toán linh hoạt</strong>
+            <span>COD / chuyển khoản</span>
+          </div>
+        </div>
+        <div class="shop-cta-info">
+          <i class="fas fa-rotate-left"></i>
+          <div>
+            <strong>Đổi trả 7 ngày</strong>
+            <span>Miễn phí nếu lỗi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BLOG / REVIEWS — testimonials thật về PoseFit                        -->
+  <!-- ===================================================================== -->
+  <section class="section section-alt" id="reviews">
+    <div class="container">
+      <div class="text-center">
+        <span class="badge badge-accent mb-2"><i class="fas fa-comments"></i> Cộng đồng</span>
+        <h2>Người dùng nói gì về PoseFit?</h2>
+        <p class="text-muted mb-4">Hơn <strong class="gradient-text">10,000+ review</strong> từ những người đã thay đổi cách họ tập luyện</p>
+      </div>
+
+      <!-- Overall stats -->
+      <div class="reviews-stats">
+        <div class="rstat">
+          <strong class="gradient-text">4.9</strong>
+          <div class="rstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <span>Trung bình</span>
+        </div>
+        <div class="rstat-bars">
+          <div class="rbar-row"><span>5</span><div class="rbar"><div class="rbar-fill" style="width:78%"></div></div><span class="rbar-pct">78%</span></div>
+          <div class="rbar-row"><span>4</span><div class="rbar"><div class="rbar-fill" style="width:16%"></div></div><span class="rbar-pct">16%</span></div>
+          <div class="rbar-row"><span>3</span><div class="rbar"><div class="rbar-fill" style="width:4%"></div></div><span class="rbar-pct">4%</span></div>
+          <div class="rbar-row"><span>2</span><div class="rbar"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-pct">1%</span></div>
+          <div class="rbar-row"><span>1</span><div class="rbar"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-pct">1%</span></div>
+        </div>
+      </div>
+
+      <!-- Testimonial cards -->
+      <div class="reviews-grid mt-4">
+        <article class="review-card fade-in">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <h4>"AI Coach còn nghiêm hơn HLV phòng gym!"</h4>
+          <p class="review-body">
+            Mình tập squat 3 năm vẫn không biết là gối mình lệch ra ngoài.
+            PoseFit phát hiện ngay từ buổi đầu, sau 2 tuần fix form mình thấy đầu gối hết đau.
+            Đáng tiền hơn 6 buổi PT.
+          </p>
+          <div class="review-meta">
+            <div class="review-avatar" data-name="Minh Tuấn"></div>
+            <div>
+              <strong>Nguyễn Minh Tuấn</strong>
+              <span>Hà Nội · Tập 8 tháng</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card fade-in">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <h4>"Form score giúp mình có động lực tập đều"</h4>
+          <p class="review-body">
+            Trước đây tập kiểu lười biếng, không có deadline gì cả. Giờ thấy điểm form 65% tự thấy
+            khó chịu phải tập lại cho lên 90+. Cộng thêm streak counter — bữa nào nghỉ là tiếc lắm.
+            Đã streak 47 ngày 🔥
+          </p>
+          <div class="review-meta">
+            <div class="review-avatar" data-name="Thu Hà"></div>
+            <div>
+              <strong>Lê Thị Thu Hà</strong>
+              <span>TP.HCM · Tập 1 năm</span>
+            </div>
+          </div>
+        </article>
+
+<article class="review-card fade-in">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <h4>"Whey ship nhanh, app + shop tiện kinh"</h4>
+          <p class="review-body">
+            Đặt whey lúc 9h tối, sáng hôm sau đã có. Tích hợp shop trong app fitness là ý tưởng quá hay
+            — không phải mở 3-4 app khác nhau. Bạn pha thử whey vị chocolate ngon thật.
+          </p>
+          <div class="review-meta">
+            <div class="review-avatar" data-name="Hải Đăng"></div>
+            <div>
+              <strong>Phạm Hải Đăng</strong>
+              <span>Cần Thơ · Tập 6 tháng</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card fade-in">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <h4>"Tập tại nhà không cần PT nữa"</h4>
+          <p class="review-body">
+            Mình ngại đi gym vì đông người, lại tốn thời gian. Có PoseFit tập ngay phòng khách,
+            AI báo sai form là sửa liền. Sau 4 tháng giảm 7kg, mỡ bụng tan hẳn — mặc đồ size S lại được.
+          </p>
+          <div class="review-meta">
+            <div class="review-avatar" data-name="Mai Lan"></div>
+            <div>
+              <strong>Vũ Mai Lan</strong>
+              <span>Hải Phòng · Tập 5 tháng</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="review-card fade-in">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <h4>"Dashboard biểu đồ đẹp, theo dõi tiến độ rõ"</h4>
+          <p class="review-body">
+            Là dev nên rất thích cái dashboard có biểu đồ calories + streak + form score TB.
+            Nhìn data thấy mình đang đi đúng hướng. Achievements unlock dần dần như game RPG vậy 😎
+          </p>
+          <div class="review-meta">
+            <div class="review-avatar" data-name="Đức Anh"></div>
+            <div>
+              <strong>Hoàng Đức Anh</strong>
+              <span>Hà Nội · Tập 1 năm</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tech press logos -->
+      <div class="reviews-press mt-4">
+        <span class="press-label">ĐƯỢC ĐÁNH GIÁ TRÊN</span>
+        <div class="press-logos">
+          <span><i class="fas fa-newspaper"></i> VnExpress</span>
+          <span><i class="fas fa-newspaper"></i> Techcrunch</span>
+          <span><i class="fas fa-newspaper"></i> Genk</span>
+          <span><i class="fas fa-newspaper"></i> Tinhte</span>
+          <span><i class="fas fa-newspaper"></i> Spiderum</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a class="brand" href="index.html"><i class="fas fa-dumbbell brand-icon"></i> PoseFit</a>
+        <p class="text-muted mt-1">Nền tảng tập luyện thông minh — AI Coach 24/7, theo dõi tiến độ, cửa hàng dinh dưỡng.</p>
+        <div class="social-row mt-2">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sản phẩm</h4>
+        <ul>
+          <li><a href="workout.html">Thư viện bài tập</a></li>
+          <li><a href="#preview">Dashboard demo</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="#features">AI Coach</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#">Hướng dẫn sử dụng</a></li>
+          <li><a href="#">Câu hỏi thường gặp</a></li>
+          <li><a href="#">Liên hệ</a></li>
+          <li><a href="#">Báo lỗi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-news">
+        <h4>Nhận tin mới</h4>
+        <p class="text-muted text-sm">Mẹo tập luyện + ưu đãi shop hàng tuần — không spam.</p>
+        <form class="news-form" onsubmit="event.preventDefault(); UI.toast('Đăng ký thành công — cảm ơn bạn!');">
+          <input type="email" class="input" placeholder="email@cuaban.com" required />
+          <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <span>© 2026 PoseFit. Made by <i class="fas fa-heart text-danger"></i> Duy Khang & Nhật Hào.</span>
+      <span class="footer-legal">
+        <a href="#">Điều khoản</a> · <a href="#">Bảo mật</a> · <a href="#">Cookies</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

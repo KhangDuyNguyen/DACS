@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — PoseFit</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><i class="fas fa-dumbbell brand-icon"></i> PoseFit</a>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" href="dashboard.html"><i class="fas fa-home"></i> Tổng quan</a>
+        <a class="sidebar-link" href="workout.html"><i class="fas fa-dumbbell"></i> GYM</a>
+        <a class="sidebar-link" href="plans.html"><i class="fas fa-calendar-check"></i> Plans</a>
+        <a class="sidebar-link" href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a>
+        <a class="sidebar-link" href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+        <a class="sidebar-link" href="profile.html"><i class="fas fa-user"></i> Hồ sơ</a>
+        <a class="sidebar-link" href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div>
+          <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <h2 style="margin:0">Xin chào, <span id="user-name" class="text-accent">...</span></h2>
+          <p class="text-muted" id="motivation">Sẵn sàng cho buổi tập hôm nay?</p>
+        </div>
+        <a class="user-pill" href="profile.html" id="user-pill" title="Hồ sơ cá nhân">
+          <span id="user-avatar"></span>
+          <span id="user-role" class="badge badge-accent">User</span>
+        </a>
+      </header>
+
+      <section class="stats-grid" id="stats-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="card">
+          <h3><i class="fas fa-fire text-accent"></i> Calories 7 ngày qua</h3>
+          <canvas id="chart-calories" height="120"></canvas>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-dumbbell text-blue"></i> Buổi tập theo ngày</h3>
+          <canvas id="chart-sessions" height="120"></canvas>
+        </div>
+      </section>
+
+      <section class="card mt-3" id="achievements-section">
+        <div class="flex justify-between items-center mb-2">
+          <h3 style="margin:0"><i class="fas fa-trophy" style="color:#FFB347"></i> Huy hiệu thành tích</h3>
+          <span class="text-muted" id="achievements-count">0 / 6</span>
+        </div>
+        <div class="achievements-grid" id="achievements-grid">
+          <div class="skeleton skeleton-card" style="height:90px"></div>
+          <div class="skeleton skeleton-card" style="height:90px"></div>
+          <div class="skeleton skeleton-card" style="height:90px"></div>
+        </div>
+      </section>
+
+      <section class="card mt-3">
+        <div class="flex justify-between items-center mb-2">
+          <h3 style="margin:0"><i class="fas fa-clock text-accent"></i> Lịch sử gần nhất</h3>
+          <a href="workout.html" class="btn btn-secondary btn-sm">Tập tiếp</a>
+        </div>
+        <div id="history-wrap" style="overflow-x:auto">
+          <table class="table" id="history-table">
+            <thead>
+              <tr><th>Bài tập</th><th>Reps</th><th>Form</th><th>Calo</th><th>Thời gian</th></tr>
+            </thead>
+            <tbody id="history-body">
+              <tr><td colspan="5"><div class="skeleton skeleton-text"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="quick-actions mt-3">
+        <a href="workout.html" class="card card-clickable text-center">
+          <i class="fas fa-play-circle" style="font-size:2rem; color:var(--color-accent)"></i>
+          <h3 class="mt-1">Bắt đầu tập ngay</h3>
+          <p class="text-muted">Chọn bài tập và bật camera</p>
+        </a>
+        <a href="shop.html" class="card card-clickable text-center">
+          <i class="fas fa-store" style="font-size:2rem; color:var(--color-blue)"></i>
+          <h3 class="mt-1">Khám phá Shop</h3>
+          <p class="text-muted">Whey, BCAA, thiết bị tập</p>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yêu thích — PoseFit</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link" data-i18n="action.skip">Bỏ qua đến nội dung</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><i class="fas fa-dumbbell brand-icon"></i> PoseFit</a>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="dashboard.html"><i class="fas fa-home"></i> <span data-i18n="nav.dashboard">Tổng quan</span></a>
+        <a class="sidebar-link" href="workout.html"><i class="fas fa-dumbbell"></i> <span data-i18n="nav.gym">GYM</span></a>
+        <a class="sidebar-link" href="plans.html"><i class="fas fa-calendar-check"></i> <span data-i18n="nav.plans">Plans</span></a>
+        <a class="sidebar-link" href="shop.html"><i class="fas fa-shopping-bag"></i> <span data-i18n="nav.shop">Shop</span></a>
+        <a class="sidebar-link active" href="wishlist.html"><i class="fas fa-heart"></i> <span data-i18n="nav.wishlist">Yêu thích</span></a>
+        <a class="sidebar-link" href="cart.html"><i class="fas fa-shopping-cart"></i> <span data-i18n="nav.cart">Giỏ hàng</span></a>
+        <a class="sidebar-link" href="profile.html"><i class="fas fa-user"></i> <span data-i18n="nav.profile">Hồ sơ</span></a>
+        <a class="sidebar-link" href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> <span data-i18n="nav.logout">Đăng xuất</span></a>
+      </nav>
+      <div class="sidebar-tools">
+        <button class="sidebar-tool-btn" id="theme-toggle" data-i18n-aria-label="theme.toggle_light" aria-label="Đổi theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="lang-toggle" id="lang-toggle">VI</button>
+      </div>
+    </aside>
+
+    <main class="app-main" id="main">
+      <header class="app-header">
+        <div>
+          <button class="mobile-menu-btn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+          <h2 style="margin:0"><i class="fas fa-heart text-danger"></i> Sản phẩm yêu thích</h2>
+          <p class="text-muted">Những sản phẩm bạn đã đánh dấu để mua sau</p>
+        </div>
+      </header>
+
+      <section class="product-grid" id="wishlist-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/wishlist-store.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>

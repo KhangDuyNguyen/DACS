@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workout — PoseFit</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pose.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="pose-topbar">
+    <a class="brand" href="workout.html"><i class="fas fa-arrow-left"></i> Quay lại</a>
+    <div class="brand"><i class="fas fa-dumbbell brand-icon"></i> PoseFit AI</div>
+    <div class="flex gap-1">
+      <button class="btn btn-secondary" id="voice-btn" title="Bật/tắt giọng nói">
+        <i class="fas fa-volume-mute"></i>
+      </button>
+      <button class="btn btn-secondary" id="tutorial-btn" title="Xem hướng dẫn">
+        <i class="fas fa-circle-question"></i>
+      </button>
+      <button class="btn btn-danger" id="end-btn"><i class="fas fa-stop"></i> Kết thúc</button>
+    </div>
+  </header>
+
+  <!-- Dummy mode warning (chỉ hiện khi backend chưa có MediaPipe) -->
+  <div class="dummy-banner hidden" id="dummy-banner">
+    <i class="fas fa-triangle-exclamation"></i>
+    <span>Chế độ <strong>Dummy</strong> — backend chưa cài MediaPipe đầy đủ. Rep được sinh tự động (mỗi ~3 giây) chỉ để demo giao diện.</span>
+    <button class="dummy-banner-close" id="dummy-banner-close" aria-label="Đóng">&times;</button>
+  </div>
+
+  <main class="pose-stage">
+    <section class="cam-wrap">
+      <video id="cam" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+
+      <!-- Body detection badge (góc trên trái) -->
+      <div class="cam-badge warn" id="body-badge">
+        <i class="fas fa-circle-notch fa-spin"></i> <span>Đang tìm người...</span>
+      </div>
+
+      <!-- Countdown 3-2-1-GO (giữa khung) -->
+      <div class="countdown-overlay hidden" id="countdown-overlay">
+        <div class="countdown-num" id="countdown-num"></div>
+      </div>
+
+      <div class="cam-overlay" id="cam-status">
+        <div class="loader"><div class="spinner"></div> Đang xin quyền camera...</div>
+      </div>
+    </section>
+
+    <aside class="info-panel">
+      <div class="card ex-info-card">
+        <div class="ex-illu" id="ex-illu"></div>
+        <h2 id="ex-name" class="text-accent">Đang tải...</h2>
+        <p class="text-muted" id="ex-meta"></p>
+        <div class="ex-tips" id="ex-tips"></div>
+      </div>
+
+      <div class="big-counter card">
+        <div class="counter-label">Số lần (Reps)</div>
+        <div class="counter-value" id="rep-count">0</div>
+        <div class="counter-sub">
+          <span><i class="fas fa-fire text-accent"></i> <span id="cal-count">0</span> cal</span>
+          <span><i class="fas fa-clock text-blue"></i> <span id="time-count">0:00</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Form Score</h3>
+        <div class="progress-track">
+          <div class="progress-fill" id="score-fill" style="width:0%"></div>
+        </div>
+        <div class="text-center mt-1"><strong id="score-value">0</strong>%</div>
+      </div>
+
+      <div class="card feedback-card" id="feedback-box">
+        <h3><i class="fas fa-lightbulb text-accent"></i> Feedback AI</h3>
+        <p id="feedback-text" class="text-muted">Sẵn sàng — hãy đứng vào khung hình.</p>
+      </div>
+
+      <div class="card mode-card">
+        <small class="text-muted">Chế độ AI:</small>
+        <strong id="mode-text">—</strong>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/pose-session.js"></script>
+</body>
+</html>

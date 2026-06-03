@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ — PoseFit</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><i class="fas fa-dumbbell brand-icon"></i> PoseFit</a>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="dashboard.html"><i class="fas fa-home"></i> Tổng quan</a>
+        <a class="sidebar-link" href="workout.html"><i class="fas fa-dumbbell"></i> GYM</a>
+        <a class="sidebar-link" href="plans.html"><i class="fas fa-calendar-check"></i> Plans</a>
+        <a class="sidebar-link" href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a>
+        <a class="sidebar-link" href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+        <a class="sidebar-link active" href="profile.html"><i class="fas fa-user"></i> Hồ sơ</a>
+        <a class="sidebar-link" href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div>
+          <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <h2 style="margin:0">Hồ sơ cá nhân</h2>
+          <p class="text-muted">Quản lý thông tin tài khoản, chỉ số sức khoẻ và bảo mật</p>
+        </div>
+      </header>
+
+      <div class="profile-grid">
+        <!-- Cột trái: thông tin chính + BMI -->
+        <section class="profile-card card">
+          <div class="profile-hero" id="profile-hero">
+            <div class="skeleton skeleton-card" style="height:120px"></div>
+          </div>
+
+          <div class="bmi-block" id="bmi-block">
+            <h3><i class="fas fa-weight-scale text-accent"></i> Chỉ số BMI</h3>
+            <div class="bmi-display">
+              <div class="bmi-value" id="bmi-value">—</div>
+              <div class="bmi-meta">
+                <span class="badge" id="bmi-badge">Chưa có</span>
+                <p class="text-muted text-sm" id="bmi-help">Nhập chiều cao và cân nặng để tính BMI.</p>
+              </div>
+            </div>
+            <div class="bmi-scale">
+              <div class="bmi-mark" id="bmi-mark"></div>
+              <div class="bmi-range r1" title="Thiếu cân"></div>
+              <div class="bmi-range r2" title="Bình thường"></div>
+              <div class="bmi-range r3" title="Thừa cân"></div>
+              <div class="bmi-range r4" title="Béo phì"></div>
+            </div>
+            <div class="bmi-labels">
+              <span>&lt;18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>≥30</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cột phải: form edit -->
+        <section class="card">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="info"><i class="fas fa-id-card"></i> Thông tin</button>
+            <button class="tab-btn" data-tab="health"><i class="fas fa-heart-pulse"></i> Sức khoẻ</button>
+            <button class="tab-btn" data-tab="security"><i class="fas fa-lock"></i> Bảo mật</button>
+          </div>
+
+          <!-- Tab: Info -->
+          <form class="tab-pane active" data-pane="info" id="form-info">
+            <div class="form-group">
+              <label class="label">Tên đăng nhập</label>
+              <input class="input" name="username" disabled />
+              <small class="text-muted">Username không thể thay đổi</small>
+            </div>
+            <div class="form-group">
+              <label class="label">Email</label>
+              <input class="input" name="email" type="email" disabled />
+            </div>
+            <div class="form-group">
+              <label class="label">Họ và tên</label>
+              <input class="input" name="full_name" />
+            </div>
+            <div class="form-group">
+              <label class="label">URL avatar (tuỳ chọn)</label>
+              <input class="input" name="avatar_url" placeholder="https://..." />
+              <small class="text-muted">Để trống → dùng avatar chữ cái đầu</small>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              <i class="fas fa-save"></i> Lưu thông tin
+            </button>
+          </form>
+
+          <!-- Tab: Health -->
+          <form class="tab-pane" data-pane="health" id="form-health">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="label">Chiều cao (cm)</label>
+                <input class="input" name="height" type="number" min="50" max="250" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label class="label">Cân nặng (kg)</label>
+                <input class="input" name="weight" type="number" min="20" max="300" step="0.1" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="label">Ngày sinh</label>
+                <input class="input" name="date_of_birth" type="date" />
+              </div>
+              <div class="form-group">
+                <label class="label">Giới tính</label>
+                <select class="select" name="gender">
+                  <option value="">— Chọn —</option>
+                  <option value="Male">Nam</option>
+                  <option value="Female">Nữ</option>
+                  <option value="Other">Khác</option>
+                </select>
+              </div>
+            </div>
+            <div class="bmi-preview text-muted text-sm" id="bmi-preview">
+              <i class="fas fa-info-circle"></i>
+              BMI sẽ tự cập nhật khi bạn lưu chiều cao + cân nặng.
+            </div>
+            <button class="btn btn-primary" type="submit">
+              <i class="fas fa-save"></i> Lưu chỉ số
+            </button>
+          </form>
+
+          <!-- Tab: Security -->
+          <form class="tab-pane" data-pane="security" id="form-security">
+            <div class="form-group">
+              <label class="label">Mật khẩu hiện tại *</label>
+              <input class="input" name="current_password" type="password" required autocomplete="current-password" />
+              <div class="form-error" data-err="current_password"></div>
+            </div>
+            <div class="form-group">
+              <label class="label">Mật khẩu mới *</label>
+              <input class="input" name="new_password" type="password" required autocomplete="new-password" />
+              <small class="text-muted">≥6 ký tự, có cả chữ và số</small>
+              <div class="form-error" data-err="new_password"></div>
+            </div>
+            <div class="form-group">
+              <label class="label">Xác nhận mật khẩu mới *</label>
+              <input class="input" name="confirm" type="password" required autocomplete="new-password" />
+              <div class="form-error" data-err="confirm"></div>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              <i class="fas fa-key"></i> Đổi mật khẩu
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

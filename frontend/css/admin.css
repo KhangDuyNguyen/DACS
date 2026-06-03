@@ -1,0 +1,43 @@
+.admin-tab { animation: fadeIn 0.3s ease both; }
+
+.filter-chip {
+  padding: 8px 16px; border-radius: 999px; background: var(--color-surface-2);
+  border: 1px solid var(--color-border); color: var(--color-muted);
+  font-weight: 500; cursor: pointer; transition: all var(--transition);
+}
+.filter-chip:hover { color: var(--color-text); }
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dim));
+  color: #051026; border-color: transparent;
+}
+
+.product-thumb {
+  width: 48px; height: 48px;
+  object-fit: cover; border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
+.row-actions { display: flex; gap: 6px; }
+
+.status-badge {
+  font-size: 0.75rem; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.st-Pending   { background: rgba(255,167,38,0.15); color: var(--color-warning); }
+.st-Confirmed { background: rgba(30,144,255,0.15); color: var(--color-blue); }
+.st-Shipped   { background: rgba(0,212,106,0.15);  color: var(--color-accent); }
+.st-Delivered { background: rgba(0,168,84,0.18);  color: #00FFB2; }
+.st-Cancelled { background: rgba(255,82,82,0.15);  color: var(--color-danger); }
+
+.product-form .form-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.product-form .preview {
+  width: 100%; height: 140px; object-fit: cover;
+  border-radius: var(--radius-sm); margin-bottom: 12px;
+  background: var(--color-surface-2);
+  border: 1px dashed var(--color-border);
+}
+@media (max-width: 600px) {
+  .product-form .form-row { grid-template-columns: 1fr; }
+}

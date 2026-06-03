@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giỏ hàng — PoseFit</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><i class="fas fa-dumbbell brand-icon"></i> PoseFit</a>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="dashboard.html"><i class="fas fa-home"></i> Tổng quan</a>
+        <a class="sidebar-link" href="workout.html"><i class="fas fa-dumbbell"></i> GYM</a>
+        <a class="sidebar-link" href="plans.html"><i class="fas fa-calendar-check"></i> Plans</a>
+        <a class="sidebar-link" href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a>
+        <a class="sidebar-link active" href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+        <a class="sidebar-link" href="profile.html"><i class="fas fa-user"></i> Hồ sơ</a>
+        <a class="sidebar-link" href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div>
+          <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <h2 style="margin:0">Giỏ hàng của bạn</h2>
+        </div>
+        <a href="shop.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Tiếp tục mua sắm</a>
+      </header>
+
+      <div class="cart-grid">
+        <section class="cart-items card" id="cart-items">
+          <p class="text-muted text-center" style="padding:40px">Đang tải...</p>
+        </section>
+
+        <aside class="cart-summary card">
+          <h3>Tóm tắt đơn hàng</h3>
+          <div class="summary-row"><span>Tạm tính</span><strong id="sum-sub">0₫</strong></div>
+
+          <!-- Giai đoạn 5 — Coupon UI -->
+          <div class="coupon-row" id="coupon-row">
+            <input class="input" id="coupon-input" placeholder="Nhập mã giảm giá" maxlength="32" />
+            <button type="button" class="btn btn-secondary" id="coupon-apply-btn">Áp dụng</button>
+          </div>
+          <div class="coupon-applied" id="coupon-applied" style="display:none">
+            <span><i class="fas fa-tag"></i> <strong id="coupon-code-label"></strong> · giảm <strong id="coupon-discount-label">0₫</strong></span>
+            <button type="button" id="coupon-remove-btn" aria-label="Bỏ mã">✕</button>
+          </div>
+          <div class="summary-row" id="sum-discount-row" style="display:none">
+            <span>Giảm giá</span>
+            <strong id="sum-discount" style="color:var(--color-accent)">-0₫</strong>
+          </div>
+
+          <div class="summary-row"><span>Phí vận chuyển</span><strong>30.000₫</strong></div>
+          <div class="summary-row total"><span>Tổng cộng</span><strong id="sum-total" class="text-accent">0₫</strong></div>
+
+          <form id="checkout-form" class="mt-3">
+            <h3>Thông tin giao hàng</h3>
+            <div class="form-group">
+              <label class="label">Họ và tên *</label>
+              <input class="input" name="customer_name" required />
+            </div>
+            <div class="form-group">
+              <label class="label">Số điện thoại *</label>
+              <input class="input" name="customer_phone" required pattern="0\d{9,10}" placeholder="0901234567" />
+            </div>
+            <div class="form-group">
+              <label class="label">Địa chỉ giao hàng *</label>
+              <textarea class="textarea" name="shipping_address" required minlength="5" placeholder="Số nhà, đường, phường, quận, thành phố"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="label">Phương thức thanh toán</label>
+              <select class="select" name="payment_method">
+                <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                <option value="Bank">Chuyển khoản ngân hàng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label">Ghi chú</label>
+              <textarea class="textarea" name="notes" placeholder="Tuỳ chọn"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit" id="checkout-btn">
+              <i class="fas fa-check"></i> Đặt hàng
+            </button>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

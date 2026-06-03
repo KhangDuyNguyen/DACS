@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — PoseFit</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Bỏ qua đến nội dung</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><i class="fas fa-dumbbell brand-icon"></i> PoseFit</a>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="dashboard.html"><i class="fas fa-home"></i> Tổng quan</a>
+        <a class="sidebar-link" href="workout.html"><i class="fas fa-dumbbell"></i> GYM</a>
+        <a class="sidebar-link" href="plans.html"><i class="fas fa-calendar-check"></i> Plans</a>
+        <a class="sidebar-link active" href="shop.html"><i class="fas fa-shopping-bag"></i> Shop</a>
+        <a class="sidebar-link" href="wishlist.html"><i class="fas fa-heart"></i> Yêu thích</a>
+        <a class="sidebar-link" href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng <span class="cart-badge" id="cart-badge">0</span></a>
+        <a class="sidebar-link" href="profile.html"><i class="fas fa-user"></i> Hồ sơ</a>
+        <a class="sidebar-link" href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+      </nav>
+      <div class="sidebar-tools">
+        <button class="sidebar-tool-btn" id="theme-toggle" aria-label="Đổi theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="lang-toggle" id="lang-toggle">VI</button>
+      </div>
+    </aside>
+
+    <main class="app-main" id="main">
+      <header class="app-header">
+        <div>
+          <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <h2 style="margin:0">Shop dinh dưỡng & thiết bị</h2>
+          <p class="text-muted">Whey, BCAA, tạ tay, thảm yoga và nhiều hơn nữa</p>
+        </div>
+        <a href="cart.html" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Giỏ hàng (<span id="cart-count">0</span>)</a>
+      </header>
+
+      <div class="filter-bar card">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-chip active" data-cat="all">Tất cả</button>
+          <button class="filter-chip" data-cat="Thực phẩm">Thực phẩm</button>
+          <button class="filter-chip" data-cat="Thiết bị">Thiết bị</button>
+        </div>
+        <div class="filter-controls">
+          <input class="input" id="search-input" placeholder="🔍 Tìm sản phẩm..." />
+          <select class="select" id="sort-select">
+            <option value="newest">Mới nhất</option>
+            <option value="price_asc">Giá thấp → cao</option>
+            <option value="price_desc">Giá cao → thấp</option>
+            <option value="name_asc">Tên A→Z</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="product-grid" id="product-grid"></section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/img.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/wishlist-store.js"></script>
+  <script src="js/product-detail.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

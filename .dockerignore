@@ -1,0 +1,66 @@
+# Giai đoạn 6 — minimize Docker build context
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Virtual envs
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Frontend (build riêng qua nginx)
+frontend/
+node_modules/
+.playwright/
+playwright-report/
+test-results/
+
+# Tests (production image không cần)
+backend/tests/
+tests_e2e/
+**/__tests__/
+
+# Docs
+README.md
+KNOWN_ISSUES.md
+MANUAL_CHECKLIST.md
+docs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models — auto-download trong runtime, không bundle
+backend/models/*.task
+
+# CI / GitHub
+.github/
+docker-compose.yml
+Dockerfile

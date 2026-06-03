@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "gym": "GYM",
+    "plans": "Plans",
+    "shop": "Shop",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "profile": "Profile",
+    "logout": "Log out",
+    "login": "Log in",
+    "register": "Sign up"
+  },
+  "auth": {
+    "welcome_title": "Welcome to PoseFit",
+    "welcome_sub": "Smart training with AI",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "full_name": "Full name",
+    "forgot_password": "Forgot password?",
+    "submit_login": "Log in",
+    "submit_register": "Sign up",
+    "back_to_login": "← Back to login"
+  },
+  "action": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "view_all": "View all",
+    "view_details": "View details",
+    "add_to_cart": "Add to cart",
+    "checkout": "Checkout",
+    "apply": "Apply",
+    "remove": "Remove",
+    "search": "Search"
+  },
+  "common": {
+    "loading": "Loading...",
+    "no_results": "No results",
+    "error": "Something went wrong",
+    "success": "Success",
+    "required": "Required",
+    "or": "or"
+  },
+  "shop": {
+    "search_placeholder": "🔍 Search products...",
+    "filter_all": "All",
+    "filter_food": "Food",
+    "filter_equipment": "Equipment",
+    "out_of_stock": "Out of stock",
+    "wishlist_added": "Added to wishlist",
+    "wishlist_removed": "Removed from wishlist"
+  },
+  "cart": {
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "discount": "Discount",
+    "total": "Total",
+    "coupon_placeholder": "Enter coupon code",
+    "coupon_apply": "Apply",
+    "coupon_remove": "Remove",
+    "checkout_btn": "Place order"
+  },
+  "review": {
+    "write": "Write a review",
+    "your_rating": "Your rating",
+    "comment_placeholder": "Share your experience...",
+    "submit": "Submit review",
+    "no_reviews": "No reviews yet — be the first!",
+    "avg_rating": "Average rating",
+    "total_reviews": "{n} reviews"
+  },
+  "theme": {
+    "toggle_light": "Switch to light",
+    "toggle_dark": "Switch to dark"
+  },
+  "lang": {
+    "vi": "Tiếng Việt",
+    "en": "English"
+  }
+}

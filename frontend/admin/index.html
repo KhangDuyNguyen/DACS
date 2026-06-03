@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — PoseFit</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html"><i class="fas fa-shield-halved brand-icon"></i> Admin</a>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" href="#" data-tab="overview"><i class="fas fa-chart-pie"></i> Tổng quan</a>
+        <a class="sidebar-link" href="#" data-tab="products"><i class="fas fa-box"></i> Sản phẩm</a>
+        <a class="sidebar-link" href="#" data-tab="orders"><i class="fas fa-receipt"></i> Đơn hàng</a>
+        <a class="sidebar-link" href="../dashboard.html"><i class="fas fa-arrow-left"></i> Về app</a>
+        <a class="sidebar-link" href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div>
+          <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <h2 id="page-title" style="margin:0">Tổng quan</h2>
+          <p class="text-muted" id="page-sub">Tóm tắt hoạt động 7 ngày qua</p>
+        </div>
+        <div class="user-pill">
+          <i class="fas fa-shield-halved text-accent"></i>
+          <strong id="admin-name">Admin</strong>
+        </div>
+      </header>
+
+      <!-- TAB: OVERVIEW -->
+      <section id="tab-overview" class="admin-tab">
+        <div class="stats-grid" id="admin-stats">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+        <div class="card mt-3">
+          <h3><i class="fas fa-chart-line text-accent"></i> Doanh thu 7 ngày</h3>
+          <canvas id="chart-revenue" height="100"></canvas>
+        </div>
+        <div class="card mt-3">
+          <h3><i class="fas fa-bell text-blue"></i> Đơn hàng mới nhất</h3>
+          <table class="table"><thead>
+            <tr><th>Mã</th><th>Khách</th><th>Tổng</th><th>Trạng thái</th><th>Ngày</th></tr>
+          </thead><tbody id="recent-orders-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- TAB: PRODUCTS -->
+      <section id="tab-products" class="admin-tab hidden">
+        <div class="card mb-2 flex justify-between items-center" style="flex-wrap:wrap;gap:12px">
+          <input class="input" id="prod-search" placeholder="Tìm sản phẩm..." style="max-width:320px" />
+          <button class="btn btn-primary" id="btn-new-product"><i class="fas fa-plus"></i> Sản phẩm mới</button>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Tồn</th><th>Hoạt động</th></tr></thead>
+            <tbody id="products-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: ORDERS -->
+      <section id="tab-orders" class="admin-tab hidden">
+        <div class="card mb-2 flex gap-2" style="flex-wrap:wrap">
+          <button class="filter-chip active" data-status="">Tất cả</button>
+          <button class="filter-chip" data-status="Pending">Pending</button>
+          <button class="filter-chip" data-status="Confirmed">Confirmed</button>
+          <button class="filter-chip" data-status="Shipped">Shipped</button>
+          <button class="filter-chip" data-status="Delivered">Delivered</button>
+          <button class="filter-chip" data-status="Cancelled">Cancelled</button>
+        </div>
+        <div class="card" style="overflow-x:auto">
+          <table class="table">
+            <thead><tr><th>Mã</th><th>Khách</th><th>SĐT</th><th>Tổng</th><th>Trạng thái</th><th>Ngày</th><th>Hoạt động</th></tr></thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

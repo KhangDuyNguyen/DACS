@@ -1,0 +1,76 @@
+# =============================================================================
+# PoseFit — Python tooling config (Giai đoạn 6)
+#
+# Tools:
+#   ruff   — fast linter (replaces flake8 + isort + pyupgrade)
+#   black  — code formatter
+#
+# Usage:
+#   pip install ruff black
+#   ruff check backend/         # lint
+#   ruff check --fix backend/   # auto-fix safe issues
+#   black backend/              # format
+#   black --check backend/      # CI-style check (no write)
+# =============================================================================
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [
+    "alembic/versions",
+    "backend/__pycache__",
+    "*.pyc",
+    ".venv",
+]
+
+[tool.ruff.lint]
+# E/F/W: pycodestyle + pyflakes (core)
+# I:     isort (import sort)
+# B:     flake8-bugbear (common bugs)
+# UP:    pyupgrade (modern syntax)
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "E501",  # line-too-long — black handles
+    "B008",  # FastAPI Depends() trong default value là pattern chính thức
+    "B904",  # raise ... from — không quan trọng cho academic project
+    "UP007", # X | Y syntax — yêu cầu 3.10+, mediapipe build images đôi khi 3.10
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/**" = ["F401", "F841", "B011"]   # tests có thể có unused imports / asserts
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend"]
+combine-as-imports = true
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+extend-exclude = """
+/(
+    alembic/versions
+  | .venv
+  | __pycache__
+)/
+"""
+
+# =============================================================================
+# Coverage config (pytest-cov)
+# =============================================================================
+[tool.coverage.run]
+source = ["backend"]
+omit = [
+    "backend/tests/*",
+    "backend/__pycache__/*",
+    "backend/services/pose/loader.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+precision = 1
+show_missing = true

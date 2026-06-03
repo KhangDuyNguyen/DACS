@@ -1,0 +1,88 @@
+{
+  "nav": {
+    "dashboard": "Tổng quan",
+    "gym": "GYM",
+    "plans": "Plans",
+    "shop": "Shop",
+    "cart": "Giỏ hàng",
+    "wishlist": "Yêu thích",
+    "profile": "Hồ sơ",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập",
+    "register": "Đăng ký"
+  },
+  "auth": {
+    "welcome_title": "Chào mừng đến PoseFit",
+    "welcome_sub": "Tập luyện thông minh với AI",
+    "username": "Tên đăng nhập",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "full_name": "Họ và tên",
+    "forgot_password": "Quên mật khẩu?",
+    "submit_login": "Đăng nhập",
+    "submit_register": "Đăng ký",
+    "back_to_login": "← Quay lại đăng nhập"
+  },
+  "action": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "submit": "Gửi",
+    "close": "Đóng",
+    "edit": "Sửa",
+    "delete": "Xoá",
+    "confirm": "Xác nhận",
+    "retry": "Thử lại",
+    "view_all": "Xem tất cả",
+    "view_details": "Xem chi tiết",
+    "add_to_cart": "Thêm vào giỏ",
+    "checkout": "Thanh toán",
+    "apply": "Áp dụng",
+    "remove": "Xoá",
+    "search": "Tìm kiếm"
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "no_results": "Không có kết quả",
+    "error": "Đã có lỗi xảy ra",
+    "success": "Thành công",
+    "required": "Bắt buộc",
+    "or": "hoặc"
+  },
+  "shop": {
+    "search_placeholder": "🔍 Tìm sản phẩm...",
+    "filter_all": "Tất cả",
+    "filter_food": "Thực phẩm",
+    "filter_equipment": "Thiết bị",
+    "out_of_stock": "Hết hàng",
+    "wishlist_added": "Đã thêm vào yêu thích",
+    "wishlist_removed": "Đã xoá khỏi yêu thích"
+  },
+  "cart": {
+    "empty": "Giỏ hàng đang trống",
+    "subtotal": "Tạm tính",
+    "shipping": "Phí vận chuyển",
+    "discount": "Giảm giá",
+    "total": "Tổng cộng",
+    "coupon_placeholder": "Nhập mã giảm giá",
+    "coupon_apply": "Áp dụng",
+    "coupon_remove": "Bỏ mã",
+    "checkout_btn": "Đặt hàng"
+  },
+  "review": {
+    "write": "Viết đánh giá",
+    "your_rating": "Đánh giá của bạn",
+    "comment_placeholder": "Chia sẻ trải nghiệm của bạn...",
+    "submit": "Gửi đánh giá",
+    "no_reviews": "Chưa có đánh giá nào — hãy là người đầu tiên!",
+    "avg_rating": "Đánh giá trung bình",
+    "total_reviews": "{n} đánh giá"
+  },
+  "theme": {
+    "toggle_light": "Chuyển sang sáng",
+    "toggle_dark": "Chuyển sang tối"
+  },
+  "lang": {
+    "vi": "Tiếng Việt",
+    "en": "English"
+  }
+}

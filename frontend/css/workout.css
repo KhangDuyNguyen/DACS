@@ -1,0 +1,92 @@
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+}
+.filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-chip:hover { color: var(--color-text); }
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dim));
+  color: #051026;
+  border-color: transparent;
+}
+.filter-controls {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 12px;
+}
+@media (max-width: 600px) { .filter-controls { grid-template-columns: 1fr; } }
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.exercise-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.3s ease both;
+}
+.exercise-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-lg);
+}
+.exercise-card .ex-thumb {
+  width: 100%; height: 180px;
+  background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface-3));
+  overflow: hidden;
+}
+.exercise-card .ex-thumb svg,
+.exercise-card .ex-thumb img,
+.exercise-card .ex-thumb .real-img-wrap { width: 100%; height: 100%; display: block; }
+.exercise-card .ex-body { padding: 16px 20px 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.exercise-card .ex-name { font-size: 1.1rem; font-weight: 700; color: var(--color-text); }
+.exercise-card .ex-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.85rem; color: var(--color-muted); }
+.exercise-card .ex-cta {
+  margin-top: auto;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dim));
+  color: #051026;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+  display: block;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--color-muted);
+}
+.empty-state i { font-size: 3rem; opacity: 0.4; margin-bottom: 16px; }
+
+/* Modal exercise detail */
+.ex-modal-thumb {
+  width: 100%; height: 220px;
+  border-radius: var(--radius-sm); margin-bottom: 16px;
+  overflow: hidden;
+}
+.ex-modal-thumb svg { width: 100%; height: 100%; display: block; }
+.ex-modal .meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.ex-modal .instructions { background: var(--color-surface-2); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 20px; line-height: 1.6; }

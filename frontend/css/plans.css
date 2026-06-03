@@ -1,0 +1,214 @@
+/* ===========================================================================
+   Plans page styles (Giai đoạn 4)
+   =========================================================================== */
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 24px 0 16px;
+  color: var(--color-text);
+}
+
+/* ---------- Current plan card (top) ---------- */
+.current-plan-card {
+  background: linear-gradient(135deg, rgba(0, 212, 106, 0.12), rgba(30, 144, 255, 0.08));
+  border: 1px solid rgba(0, 212, 106, 0.3);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  position: relative;
+  overflow: hidden;
+}
+.cp-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(0, 212, 106, 0.18);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+.cp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.cp-info { flex: 1; min-width: 280px; }
+.cp-info h3 { margin: 0 0 6px; font-size: 1.4rem; }
+.cp-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+.cp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cp-progress {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 18px 0 6px;
+}
+.cp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #7CFFB2);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+.cp-progress-label {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* ---------- Plans grid ---------- */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.plan-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition);
+}
+.plan-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: 0 16px 40px rgba(0, 212, 106, 0.18);
+}
+
+.plan-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-surface-2) 0%, var(--color-bg) 100%);
+}
+.plan-difficulty-1 { background: linear-gradient(135deg, rgba(0, 212, 106, 0.25), rgba(0, 212, 106, 0.05)); }
+.plan-difficulty-2 { background: linear-gradient(135deg, rgba(30, 144, 255, 0.25), rgba(30, 144, 255, 0.05)); }
+.plan-difficulty-3 { background: linear-gradient(135deg, rgba(255, 179, 71, 0.25), rgba(255, 179, 71, 0.05)); }
+.plan-difficulty-4 { background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(255, 107, 107, 0.05)); }
+.plan-difficulty-5 { background: linear-gradient(135deg, rgba(151, 117, 250, 0.3), rgba(151, 117, 250, 0.05)); }
+
+.plan-emoji {
+  font-size: 4.5rem;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3));
+}
+.plan-weeks {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.plan-body {
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.plan-body h3 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+.plan-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.plan-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+.plan-stars { letter-spacing: 1px; }
+
+.plan-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+.plan-actions .btn { padding: 8px 12px; font-size: 0.88rem; }
+
+/* ---------- Plan detail modal ---------- */
+.plan-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.plan-days {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.plan-day {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.plan-day h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+.plan-day ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-day li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+.plan-day li strong { font-weight: 600; }
+.plan-day li span { font-size: 0.85rem; }
+
+@media (max-width: 768px) {
+  .cp-row { flex-direction: column; align-items: stretch; }
+  .cp-actions { width: 100%; }
+}
